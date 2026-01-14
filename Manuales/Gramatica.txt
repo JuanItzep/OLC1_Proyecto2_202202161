@@ -1,0 +1,205 @@
+
+inicio ::= globales 
+                                    
+
+
+globales::= globales global          
+    | global                      
+
+
+
+instrucciones : instrucciones instruccion   
+              | instruccion                 
+              
+
+
+global::= funcion                
+    | declaracion PYC               
+    | fn_ejec PYC                   
+    |error             
+
+
+
+
+
+instruccion::=echo PYC                   
+                | declaracion PYC       
+                | asignacion PYC        
+                | fn_if                 
+                | incremento PYC        
+                | decremento PYC        
+                | fn_break PYC          
+                | fn_switch             
+                | fn_while              
+                | fn_for                
+                | fn_do_until PYC        
+                | fn_loop                
+                | fn_continue  PYC          
+                | fn_return  PYC           
+                | llamada PYC         
+                
+
+
+
+incremento::= ID MAS MAS 
+
+
+decremento::= ID RESTA RESTA 
+
+
+expresion ::= RESTA expresion 
+          | expresion MAS expresion        
+          | expresion RESTA expresion       
+          | expresion PRODUCTO expresion    
+          | expresion DIV expresion            
+          | expresion POTENCIA expresion    
+          | expresion RAIZ expresion        
+          | expresion MODULO expresion           
+          | PAR1 expresion PAR2             
+          | relacionales                    
+         | logicos                         
+          | ENTERO                          
+          | DOUBLE                          
+          | TRUE                            
+          | FALSE                           
+          | CHAR                            
+          | CADENA                         
+          | ID                              
+          | NULL                            
+          | ternario                        
+          | llamada                        
+          
+
+ternario::= IF PAR1 condicion PAR2 expresion DP expresion 
+
+condicion::= expresion        
+
+
+relacionales::= expresion IGUALDAD expresion      
+            | expresion DIFERENCIA expresion    
+            | expresion MENOR expresion         
+            | expresion MENORIGUAL expresion   
+            | expresion MAYOR expresion         
+            | expresion MAYORIGUAL expresion    
+
+
+logicos::= expresion OR expresion                                 
+        | expresion AND expresion               
+        | NOT expresion                 
+
+
+
+echo::= ECHO expresion                    
+
+
+
+tipo_datos  ::= VINT                              
+    | VDOUBLE                          
+    | VSTRING                          
+    | VBOOL                            
+    | VCHAR                            
+
+
+declaracion ::= LET identificadores DP tipo_datos     
+        | LET identificadores DP tipo_datos IGUAL expresion     
+        | CONST identificadores DP tipo_datos                   
+        | CONST identificadores DP tipo_datos IGUAL expresion   
+
+
+identificadores ::=dentificadores COMA ID            
+                | ID                                 
+
+asignacion::= ID IGUAL expresion                                  
+ 
+
+fn_if::= IF PAR1 expresion PAR2 bloque                 
+    | IF PAR1 expresion PAR2 bloque ELSE bloque     
+    | IF PAR1 expresion PAR2 bloque ELSE fn_if      
+
+bloque ::= LLAVE1 instrucciones LLAVE2   
+
+
+
+
+fn_break ::= BREAK                                         
+
+
+fn_continue::=     CONTINUE                        
+
+
+fn_return::=   RETURN                          
+        |RETURN expresion               
+
+
+
+
+
+fn_switch::= SWITCH PAR1 expresion PAR2 LLAVE1 listacasos LLAVE2         
+
+
+
+listacasos::= listacasos casos             
+        | casos                           
+
+
+casos::= caseS                                    
+        | defaultS                         
+
+caseS::= CASE expresion DP instrucciones   
+
+
+defaultS::= DEFAULT DP instrucciones       
+
+
+
+
+fn_while::= WHILE PAR1 expresion PAR2 bloque              
+
+
+
+fn_for::=   FOR PAR1 variable_control PYC expresion PYC actualizacion PAR2 bloque  
+
+
+variable_control::= declaracion   
+                | asignacion    
+
+
+actualizacion ::= incremento                      
+                | decremento                    
+
+
+
+
+fn_do_until::=DO bloque UNTIL PAR1 expresion PAR2 
+
+
+fn_loop::=LOOP bloque           
+
+
+
+
+funcion::=FUNCTION tipo_datos ID PAR1 parametros PAR2 bloque             
+        | FUNCTION tipo_datos ID PAR1  PAR2 bloque            
+        | FUNCTION VOID ID PAR1  PAR2 bloque                 
+        | FUNCTION VOID ID PAR1 parametros PAR2 bloque          
+
+parametros::= parametros COMA parametro          
+        | parametro                     
+
+
+parametro::= ID DP tipo_datos IGUAL expresion     
+        | ID DP tipo_datos                      
+
+
+llamada::=ID PAR1 PAR2                                
+        | ID PAR1 parametros2 PAR2                 
+
+
+parametros2::= parametros2 COMA parametro2            
+        | parametro2                            
+
+
+parametro2::= ID  IGUAL expresion                
+
+
+fn_ejec::= EJECUTAR llamada                                       
